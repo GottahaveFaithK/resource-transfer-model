@@ -15,23 +15,41 @@ def run_simplest(matrix: npt.NDArray, x: npt.NDArray, added_values: npt.NDArray,
     max_iterations = 10000
     tolerance = 0.000001
 
+    convergence = False
+    iterations = 0
+
     for i in range(max_iterations):
         new_x = matrix.T @ x + added_values - task_demand
+        iterations += 1
 
-        if np.allclose(new_x, x, atol=tolerance):
+        if np.allclose(new_x, x, atol=tolerance, rtol = 0):
+            convergence = True
             print(f"Converged after {i + 1} iterations")
-            print(x)
+            print(new_x)
             
             print("Initial total:", starting_values.sum())
-            print("Final total:", x.sum())
+            print("Final total:", new_x.sum())
             print("Row sums:", matrix.sum(axis=1))
             print("Added values:", added_values)
             print("External outflow:", task_demand)
             break
 
         x = new_x
+    
+    resid_x = matrix.T @ new_x + added_values - task_demand
 
-    #TODO add output dictionary
+    resid_x = resid_x - new_x
+    abs_resid = np.abs(resid_x)
+
+    return {
+         "final_values": new_x,
+         "initial_values": starting_values,
+         "converged": convergence,
+         "iterations": iterations,
+         "initial_total": starting_values.sum(),
+         "final_total": new_x.sum(),
+         "residual" : np.max(abs_resid) #how much it would change with one more iteration
+    }
     
 
 
