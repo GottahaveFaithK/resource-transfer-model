@@ -2,7 +2,7 @@ import networkx as nx
 import numpy as np
 import pytest
 
-from wealth_model.my_eq3 import get_stochastic_weight_matrix
+from resource_transfer.graph_utils import get_stochastic_weight_matrix
 
 
 @pytest.mark.parametrize("alpha", [0.2, 0.5, 0.8])
