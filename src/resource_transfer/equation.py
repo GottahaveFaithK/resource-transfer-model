@@ -1,9 +1,10 @@
 import numpy as np
 import numpy.typing as npt
-from graph_utils import get_stochastic_weight_matrix
+
+from resource_transfer.graph_utils import get_stochastic_weight_matrix
 
 
-def run_simplest_graph(G, starting_spread: npt.NDArray, added_values: npt.NDArray, task_demand: npt.NDArray, alpha: float, print_eigenvectors=False):
+def run_simplest_graph(G, starting_spread: npt.NDArray, added_values: npt.NDArray, task_demand: npt.NDArray, alpha: float, print_eigenvectors=False) -> dict:
     W = get_stochastic_weight_matrix(G, alpha)
     return run_simplest(W, starting_spread, added_values,task_demand, print_eigenvectors)
 
@@ -29,6 +30,8 @@ def run_simplest(matrix: npt.NDArray, x: npt.NDArray, added_values: npt.NDArray,
             break
 
         x = new_x
+
+    #TODO add output dictionary
     
 
 
