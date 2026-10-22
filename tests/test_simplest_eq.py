@@ -33,3 +33,20 @@ def test_no_resource_exchange():
         starting
     )
 
+def test_two_nodes_equalize_resources():
+    G = nx.DiGraph()
+    G.add_edges_from([(0, 1), (1, 0)])
+
+    starting = np.array([10.0, 0.0])
+    added = np.array([0.0, 0.0])
+    subtracted = np.array([0.0, 0.0])
+
+    results = run_simplest_graph(
+        G, starting, added, subtracted, 0.5
+    )
+
+    np.testing.assert_allclose(
+        results["final_values"],
+        [5.0, 5.0],
+        atol=1e-6
+    )
