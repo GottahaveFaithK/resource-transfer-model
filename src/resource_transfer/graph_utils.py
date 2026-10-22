@@ -2,8 +2,23 @@ import numpy as np
 
 
 def get_stochastic_weight_matrix(G, alpha: float) -> np.ndarray: 
-    #note, this has a rule where alpha decides the total percentage a node is willing to give
-    #it may be worth investigating if instead assigning a percentage to give away per edge would be beneficial
+
+    """
+    Take a graph and alpha value and return a stochastic weight matrix. It automatically assigns self edges if the
+    graph does not have them.
+
+    Parameters
+    ----------
+    G : DiGraph
+        The directed graph.
+    alpha : float
+        The percentage of resources distributed to other nodes. Ex: 0.8 means a node retains 20% and distributes 80%.
+
+    Returns
+    -------
+    numpy.ndarray
+        A stochastic weight matrix.
+    """
 
     if alpha > 1 or alpha < 0:
         raise ValueError

@@ -20,8 +20,8 @@ def run_simplest_graph(
 
     Parameters
     ----------
-    G : numpy.ndarray
-        Weight matrix.
+    G : DiGraph
+        The directed graph.
     starting_spread : numpy.ndarray
         The starting distribution of resources across nodes.
     added_values : numpy.ndarray
@@ -29,7 +29,7 @@ def run_simplest_graph(
     subtracted_values : numpy.ndarray
         Resources removed from the system at each iteration.
     alpha : float
-        The percentage of resources distributed to other nodes. Ex: 0.8 means a node retains 20% and distributes 80%
+        The percentage of resources distributed to other nodes. Ex: 0.8 means a node retains 20% and distributes 80%.
     max_iterations : int
         Maximum number of iterations.
 
