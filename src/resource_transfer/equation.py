@@ -41,7 +41,8 @@ def run_simplest(matrix: npt.NDArray, x: npt.NDArray, added_values: npt.NDArray,
          "iterations": iterations,
          "initial_total": starting_values.sum(),
          "final_total": new_x.sum(),
-         "residual" : np.max(abs_resid) #how much it would change with one more iteration
+         "residual" : np.max(abs_resid), #how much it would change with one more iteration
+         "net_external_flow": added_values.sum() - task_demand.sum() #check if overall things are leaving the system
     }
     
 
