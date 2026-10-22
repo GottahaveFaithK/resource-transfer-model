@@ -17,3 +17,19 @@ def test_nothing_leaves_system(alpha):
     assert results["final_total"] == pytest.approx(3)
     assert np.isclose(results["eigens"]["spectral_radius"], 1.0)
 
+def test_no_resource_exchange():
+    G = nx.DiGraph()
+    G.add_edges_from([(0, 0), (2, 2), (1, 1)])
+
+    starting = np.array([1,1,1])
+    added = np.array([0,0,0])
+    subtracted = np.array([0,0,0])
+    results = run_simplest_graph(G, starting, added, subtracted, 0)
+
+    assert results["final_total"] == pytest.approx(3)
+    assert np.isclose(results["eigens"]["spectral_radius"], 1.0)
+    np.testing.assert_allclose(
+        results["final_values"],
+        starting
+    )
+
