@@ -25,13 +25,17 @@ The current implementation has the following assumptions and limitations:
 
 Install the package directly from the repository:
 
-python -m pip install "git+https://github.com/GottahaveFaithK/resource-transfer-model.git"
+```python -m pip install "git+https://github.com/GottahaveFaithK/resource-transfer-model.git"```
 
 The package requires NumPy and NetworkX, which are installed automatically.
 
 ### Installing Updates
 
-To install new changes pushed to the github repository, run python -m pip install --upgrade --force-reinstall "git+https://github.com/GottahaveFaithK/resource-transfer-model.git" to update it to the latest code
+To install new changes pushed to the github repository, run 
+
+```python -m pip install --upgrade --force-reinstall "git+https://github.com/GottahaveFaithK/resource-transfer-model.git"``` 
+
+to update it to the latest code
 
 ## Avaliable Functions
 - **check_eigens**: given a weight matrix return the information on the eigenvalues.
