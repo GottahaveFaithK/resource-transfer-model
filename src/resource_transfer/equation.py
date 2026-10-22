@@ -5,15 +5,14 @@ from resource_transfer.check_eigens import check_eigens
 from resource_transfer.graph_utils import get_stochastic_weight_matrix
 
 
-def run_simplest_graph(G, starting_spread: npt.NDArray, added_values: npt.NDArray, task_demand: npt.NDArray, alpha: float) -> dict:
+def run_simplest_graph(G, starting_spread: npt.NDArray, added_values: npt.NDArray, task_demand: npt.NDArray, alpha: float, max_iterations: int = 10000) -> dict:
     W = get_stochastic_weight_matrix(G, alpha)
     return run_simplest(W, starting_spread, added_values,task_demand)
 
-def run_simplest(matrix: npt.NDArray, x: npt.NDArray, added_values: npt.NDArray, task_demand: npt.NDArray) -> dict:
+def run_simplest(matrix: npt.NDArray, x: npt.NDArray, added_values: npt.NDArray, task_demand: npt.NDArray, max_iterations: int = 10000) -> dict:
     eigens = check_eigens(matrix.T)
     starting_values = x.copy()
     
-    max_iterations = 10000
     tolerance = 0.000001
 
     convergence = False
