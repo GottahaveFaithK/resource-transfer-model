@@ -7,7 +7,7 @@ from resource_transfer.graph_utils import get_stochastic_weight_matrix
 
 def run_simplest_graph(G, starting_spread: npt.NDArray, added_values: npt.NDArray, task_demand: npt.NDArray, alpha: float, max_iterations: int = 10000) -> dict:
     W = get_stochastic_weight_matrix(G, alpha)
-    return run_simplest(W, starting_spread, added_values,task_demand)
+    return run_simplest(W, starting_spread, added_values,task_demand, max_iterations)
 
 def run_simplest(matrix: npt.NDArray, x: npt.NDArray, added_values: npt.NDArray, task_demand: npt.NDArray, max_iterations: int = 10000) -> dict:
     eigens = check_eigens(matrix.T)
