@@ -24,14 +24,7 @@ def run_simplest(matrix: npt.NDArray, x: npt.NDArray, added_values: npt.NDArray,
 
         if np.allclose(new_x, x, atol=tolerance, rtol = 0):
             convergence = True
-            print(f"Converged after {i + 1} iterations")
-            print(new_x)
             
-            print("Initial total:", starting_values.sum())
-            print("Final total:", new_x.sum())
-            print("Row sums:", matrix.sum(axis=1))
-            print("Added values:", added_values)
-            print("External outflow:", task_demand)
             break
 
         x = new_x
