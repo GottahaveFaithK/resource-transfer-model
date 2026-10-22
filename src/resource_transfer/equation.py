@@ -4,12 +4,12 @@ import numpy.typing as npt
 from resource_transfer.graph_utils import get_stochastic_weight_matrix
 
 
-def run_simplest_graph(G, starting_spread: npt.NDArray, added_values: npt.NDArray, task_demand: npt.NDArray, alpha: float, print_eigenvectors=False) -> dict:
+def run_simplest_graph(G, starting_spread: npt.NDArray, added_values: npt.NDArray, task_demand: npt.NDArray, alpha: float) -> dict:
     W = get_stochastic_weight_matrix(G, alpha)
-    return run_simplest(W, starting_spread, added_values,task_demand, print_eigenvectors)
+    return run_simplest(W, starting_spread, added_values,task_demand)
 
-def run_simplest(matrix: npt.NDArray, x: npt.NDArray, added_values: npt.NDArray, task_demand: npt.NDArray, print_eigenvectors=False) -> dict:
-    check_eigens(matrix.T, print_eigenvectors)
+def run_simplest(matrix: npt.NDArray, x: npt.NDArray, added_values: npt.NDArray, task_demand: npt.NDArray) -> dict:
+    check_eigens(matrix.T)
     starting_values = x.copy()
     
     max_iterations = 10000
