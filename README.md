@@ -41,3 +41,7 @@ To install new changes pushed to the github repository, run python -m pip instal
 
 See docstrings for more information on the parameters and return values of each function.
 
+## Future Plans
+I intend to add a version of the model that prevents nodes with a negative value from transfering resources and subtracts (and possibly adds) resources before doing the resource transfer. 
+
+If you have any suggestions of models or functionality that may better fit our data/use case, or tests that should be added, let me know.
