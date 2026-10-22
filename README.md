@@ -1,0 +1,43 @@
+# Resource Transfer Model
+
+A python library for simulating the transfer of resources between nodes. This provides tools for constructing stochastic weight matrices to model resource transfer, iterating resource distributions, and analyzing the eigenvalues of transfer matrices. 
+
+## Assumptions and Limitations
+
+The current implementation has the following assumptions and limitations:
+
+- Graph structure: The graph is directed, and resource transfers follow outgoing edges.
+
+- Resource distribution: The transfer fraction is controlled by (\alpha) and is distributed equally among eligible outgoing neighbors.
+
+- External flows: Resource additions and task demands are applied at each iteration.
+
+- Negative resource holdings: The simplest model does not prevent nodes with negative holdings from distributing resources.
+
+- Resource constraints: The model does not currently enforce a nonnegative resource balance or cap transfers at available resources.
+
+- Convergence: Convergence is not guaranteed for every graph, transfer matrix, and choice of external flows. The simulation reports whether its stopping criterion was met.
+
+- Node ordering: Input vectors must follow the node ordering used to construct the transfer matrix.
+
+## Installation
+### Install from GitHub
+
+Install the package directly from the repository:
+
+python -m pip install "git+https://github.com/GottahaveFaithK/resource-transfer-model.git"
+
+The package requires NumPy and NetworkX, which are installed automatically.
+
+### Installing Updates
+
+To install new changes pushed to the github repository, run python -m pip install --upgrade --force-reinstall "git+https://github.com/GottahaveFaithK/resource-transfer-model.git" to update it to the latest code
+
+## Avaliable Functions
+- **check_eigens**: given a weight matrix return the information on the eigenvalues.
+- **get_stochastic_weight_matrix**: given a directed graph and alpha value return a stochastic weight matrix
+- **run_simplest**: runs the simulation, also calls check_eigens and returns that information as part of the results dictionary
+- **run_simplest_graph**: takes a graph and an alpha value, and runs get_stochastic_weight_matrix before calling run_simplest
+
+See docstrings for more information on the parameters and return values of each function.
+
