@@ -5,11 +5,53 @@ from resource_transfer.check_eigens import check_eigens
 from resource_transfer.graph_utils import get_stochastic_weight_matrix
 
 
-def run_simplest_graph(G, starting_spread: npt.NDArray, added_values: npt.NDArray, subtracted_values: npt.NDArray, alpha: float, max_iterations: int = 10000) -> dict:
+def run_simplest_graph(
+        G, 
+        starting_spread: npt.NDArray, 
+        added_values: npt.NDArray, 
+        subtracted_values: npt.NDArray, 
+        alpha: float, 
+        max_iterations: int = 10000
+        ) -> dict:
+
+    """
+    Get a stochastic weight matrix with self loops before calling the run_simplest equation to simulate resource 
+    transfer across nodes in a graph
+
+    Parameters
+    ----------
+    G : numpy.ndarray
+        Weight matrix.
+    starting_spread : numpy.ndarray
+        The starting distribution of resources across nodes.
+    added_values : numpy.ndarray
+        External resource additions at each iteration.
+    subtracted_values : numpy.ndarray
+        Resources removed from the system at each iteration.
+    alpha : float
+        The percentage of resources distributed to other nodes. Ex: 0.8 means a node retains 20% and distributes 80%
+    max_iterations : int
+        Maximum number of iterations.
+
+    Returns
+    -------
+    dict
+        Final resource values, convergence information,
+        resource totals, residual, external flow, and
+        eigenvalue analysis.
+    """
+
     W = get_stochastic_weight_matrix(G, alpha)
     return run_simplest(W, starting_spread, added_values,subtracted_values, max_iterations)
 
-def run_simplest(matrix: npt.NDArray, x: npt.NDArray, added_values: npt.NDArray, subtracted_values: npt.NDArray, max_iterations: int = 10000) -> dict:
+def run_simplest(
+        matrix: npt.NDArray, 
+        x: npt.NDArray, 
+        added_values: npt.NDArray, 
+        subtracted_values: npt.NDArray, 
+        max_iterations: int = 10000
+        ) -> dict:
+    
     """
     Simulate iterative resource transfer between nodes on a graph.
 
