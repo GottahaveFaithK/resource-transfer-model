@@ -5,11 +5,35 @@ from resource_transfer.check_eigens import check_eigens
 from resource_transfer.graph_utils import get_stochastic_weight_matrix
 
 
-def run_simplest_graph(G, starting_spread: npt.NDArray, added_values: npt.NDArray, task_demand: npt.NDArray, alpha: float, max_iterations: int = 10000) -> dict:
+def run_simplest_graph(G, starting_spread: npt.NDArray, added_values: npt.NDArray, subtracted_values: npt.NDArray, alpha: float, max_iterations: int = 10000) -> dict:
     W = get_stochastic_weight_matrix(G, alpha)
-    return run_simplest(W, starting_spread, added_values,task_demand, max_iterations)
+    return run_simplest(W, starting_spread, added_values,subtracted_values, max_iterations)
 
-def run_simplest(matrix: npt.NDArray, x: npt.NDArray, added_values: npt.NDArray, task_demand: npt.NDArray, max_iterations: int = 10000) -> dict:
+def run_simplest(matrix: npt.NDArray, x: npt.NDArray, added_values: npt.NDArray, subtracted_values: npt.NDArray, max_iterations: int = 10000) -> dict:
+    """
+    Simulate iterative resource transfer between nodes on a graph.
+
+    Parameters
+    ----------
+    matrix : numpy.ndarray
+        Weight matrix.
+    x : numpy.ndarray
+        Initial resource values for each node.
+    added_values : numpy.ndarray
+        External resource additions at each iteration.
+    subtracted_values : numpy.ndarray
+        Resources removed from the system at each iteration.
+    max_iterations : int
+        Maximum number of iterations.
+
+    Returns
+    -------
+    dict
+        Final resource values, convergence information,
+        resource totals, residual, external flow, and
+        eigenvalue analysis.
+    """
+        
     eigens = check_eigens(matrix.T)
     starting_values = x.copy()
     
@@ -19,7 +43,7 @@ def run_simplest(matrix: npt.NDArray, x: npt.NDArray, added_values: npt.NDArray,
     iterations = 0
 
     for i in range(max_iterations):
-        new_x = matrix.T @ x + added_values - task_demand
+        new_x = matrix.T @ x + added_values - subtracted_values
         iterations += 1
 
         if np.allclose(new_x, x, atol=tolerance, rtol = 0):
@@ -29,7 +53,7 @@ def run_simplest(matrix: npt.NDArray, x: npt.NDArray, added_values: npt.NDArray,
 
         x = new_x
     
-    resid_x = matrix.T @ new_x + added_values - task_demand
+    resid_x = matrix.T @ new_x + added_values - subtracted_values
 
     resid_x = resid_x - new_x
     abs_resid = np.abs(resid_x)
@@ -42,7 +66,7 @@ def run_simplest(matrix: npt.NDArray, x: npt.NDArray, added_values: npt.NDArray,
          "initial_total": starting_values.sum(),
          "final_total": new_x.sum(),
          "residual" : np.max(abs_resid), #how much it would change with one more iteration
-         "net_external_flow": added_values.sum() - task_demand.sum(), #check if overall things are leaving the system
+         "net_external_flow": added_values.sum() - subtracted_values.sum(), #check if overall things are leaving the system
          "eigens": eigens #return the dictionary from check_eigens
     }
     
