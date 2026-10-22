@@ -3,6 +3,21 @@ import numpy.typing as npt
 
 
 def check_eigens(matrix: npt.NDArray):
+
+        """
+        Retrive eigenvalues, specteral radius, the growing/decaying/persistent behavior, and whether they oscillate. 
+
+        Parameters
+        ----------
+        matrix : numpy.ndarray
+            Weight matrix.
+
+        Returns
+        -------
+        dict
+            eigenvalues, eigenvectors, spectral radius, eigenvalue behavior, eigenvalue oscillating booleans.
+        """
+            
         eigenvalues, eigenvectors = np.linalg.eig(matrix)
 
         spectral_radius = np.max(np.abs(eigenvalues))
