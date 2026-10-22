@@ -9,7 +9,7 @@ def run_simplest_graph(G, starting_spread: npt.NDArray, added_values: npt.NDArra
     return run_simplest(W, starting_spread, added_values,task_demand)
 
 def run_simplest(matrix: npt.NDArray, x: npt.NDArray, added_values: npt.NDArray, task_demand: npt.NDArray) -> dict:
-    check_eigens(matrix.T)
+    eigens = check_eigens(matrix.T)
     starting_values = x.copy()
     
     max_iterations = 10000
@@ -42,7 +42,8 @@ def run_simplest(matrix: npt.NDArray, x: npt.NDArray, added_values: npt.NDArray,
          "initial_total": starting_values.sum(),
          "final_total": new_x.sum(),
          "residual" : np.max(abs_resid), #how much it would change with one more iteration
-         "net_external_flow": added_values.sum() - task_demand.sum() #check if overall things are leaving the system
+         "net_external_flow": added_values.sum() - task_demand.sum(), #check if overall things are leaving the system
+         "eigens": eigens #return the dictionary from check_eigens
     }
     
 
