@@ -9,7 +9,7 @@ def run_simplest_graph(G, starting_spread: npt.NDArray, added_values: npt.NDArra
     return run_simplest(W, starting_spread, added_values,task_demand, print_eigenvectors)
 
 def run_simplest(matrix: npt.NDArray, x: npt.NDArray, added_values: npt.NDArray, task_demand: npt.NDArray, print_eigenvectors=False) -> dict:
-    check_eigens(matrix, print_eigenvectors)
+    check_eigens(matrix.T, print_eigenvectors)
     starting_values = x.copy()
     
     max_iterations = 10000
@@ -47,19 +47,35 @@ def run_simplest(matrix: npt.NDArray, x: npt.NDArray, added_values: npt.NDArray,
     
 
 
-def check_eigens(matrix: npt.NDArray, print_eigens: bool):
+def check_eigens(matrix: npt.NDArray):
         eigenvalues, eigenvectors = np.linalg.eig(matrix)
-
-        if print_eigens:
-            print("Eigenvalues:")
-            print(eigenvalues)
-
-            print("\nEigenvectors:")
-            print(eigenvectors)
 
         spectral_radius = np.max(np.abs(eigenvalues))
 
-        if spectral_radius < 1:
-            print("Spectral radius < 1: It will converge.")
-        else:
-            print("Spectral radius >= 1: convergence unknown.")
+        eigenvalue_behavior = []
+        tol = 1e-6 #tolerance as magnitude may not be exact
+        eigenvalue_oscillating = []
+
+        for eigen in eigenvalues:
+            if abs(abs(eigen) - 1) < tol: #|eigen| == 1
+                    category = "Persistent"
+            elif abs(eigen) < 1 - tol: #|eigen| < 1
+                category = "Decaying"
+            else:
+                category = "Growing" #|eigen| > 1
+
+            eigenvalue_behavior.append(category)
+
+            if abs(np.imag(eigen)) > tol or np.real(eigen) < 0:
+                eigenvalue_oscillating.append(True)
+            else:
+                 eigenvalue_oscillating.append(False)
+            
+                 
+        return {
+             "eigenvalues": eigenvalues,
+             "eigenvectors": eigenvectors,
+             "spectral_radius": spectral_radius,
+             "eigenvalue_behavior": eigenvalue_behavior,
+             "eigenvalue_oscillating": eigenvalue_oscillating
+        }
