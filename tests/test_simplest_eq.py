@@ -2,7 +2,7 @@ import networkx as nx
 import numpy as np
 import pytest
 
-from resource_transfer.equation import run_simplest_graph
+from resource_transfer.models.simplest import run_simplest_graph
 
 
 @pytest.mark.parametrize("alpha", [0.2, 0.5, 1]) #ensure nothing leaves the system if there is no added or subtracted resources
