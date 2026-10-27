@@ -33,3 +33,22 @@ def test_negative_balance_does_not_transfer():
         [0.0, 0.0, 2.0],
         atol=1e-5
     )
+
+
+def test_all_negative_balances_produce_zero():
+    G = nx.DiGraph()
+    G.add_edges_from([(0, 1), (1, 0)])
+
+    starting = np.array([1.0, 1.0])
+    added = np.zeros(2)
+    subtracted = np.array([2.0, 3.0])
+
+    results = run_nonnegative_transfer_graph(
+        G, starting, added, subtracted, 0.5
+    )
+
+    np.testing.assert_allclose(
+        results["final_values"],
+        [0.0, 0.0],
+        atol=1e-6
+    )
