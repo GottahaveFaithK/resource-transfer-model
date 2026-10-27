@@ -11,6 +11,6 @@ def test_negatives_dont_transfer():
 
     starting = np.array([1,1,1])
     added = np.array([0,0,0])
-    subtracted = np.array([-1,0,0])
+    subtracted = np.array([2,0,0])
     results = run_nonnegative_transfer_graph(G, starting, added, subtracted, 0.5)
     assert results["final_total"] >= 0
