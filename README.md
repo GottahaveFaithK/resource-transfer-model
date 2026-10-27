@@ -12,13 +12,13 @@ The current implementation has the following assumptions and limitations:
 
 - External flows: Resource additions and task demands are applied at each iteration.
 
-- Negative resource holdings: The simplest model does not prevent nodes with negative holdings from distributing resources.
-
-- Resource constraints: The model does not currently enforce a nonnegative resource balance or cap transfers at available resources.
+- Resource constraints: The model does not currently enforce a nonnegative resource balance.
 
 - Convergence: Convergence is not guaranteed for every graph, transfer matrix, and choice of external flows. The simulation reports whether its stopping criterion was met.
 
 - Node ordering: Input vectors must follow the node ordering used to construct the transfer matrix.
+
+- The values in the subtracted_values vector must be positive rather than negative, or else they will be added into the system.
 
 ## Installation
 ### Install from GitHub
@@ -42,6 +42,8 @@ to update it to the latest code
 - **get_stochastic_weight_matrix**: given a directed graph and alpha value return a stochastic weight matrix
 - **run_simplest**: runs the simulation, also calls check_eigens and returns that information as part of the results dictionary
 - **run_simplest_graph**: takes a graph and an alpha value, and runs get_stochastic_weight_matrix before calling run_simplest
+- **run_nonnegative_transfer**: runs the simulation and calls check_eigens. It prevents negative values from being transfered, but does not preserve negative values across iterations.
+- **run_nonnegative_transfer_graph**: takes a graph and an alpha value, and runs get_stochastic_weight_matrix before calling run_nonnegative_transfer
 
 See docstrings for more information on the parameters and return values of each function.
 
