@@ -20,8 +20,8 @@ def get_stochastic_weight_matrix(G, alpha: float) -> np.ndarray:
         A stochastic weight matrix.
     """
 
-    if alpha > 1 or alpha < 0:
-        raise ValueError
+    if not 0 <= alpha <= 1:
+        raise ValueError("alpha must be between 0 and 1")
     nodes = G.number_of_nodes()
     node_to_index = {}
 
