@@ -5,7 +5,7 @@ import pytest
 from resource_transfer.models.nonnegative_transfer import run_nonnegative_transfer_graph
 
 
-def test_negatives_dont_transfer():
+def test_clip_negative_balances():
     G = nx.DiGraph()
     G.add_edges_from([(0, 1), (0, 2), (1, 2)])
 
@@ -14,3 +14,22 @@ def test_negatives_dont_transfer():
     subtracted = np.array([2,0,0])
     results = run_nonnegative_transfer_graph(G, starting, added, subtracted, 0.5)
     assert results["final_total"] >= 0
+
+
+def test_negative_balance_does_not_transfer():
+    G = nx.DiGraph()
+    G.add_edges_from([(0, 1), (0, 2), (1, 2)])
+
+    starting = np.array([1.0, 1.0, 1.0])
+    added = np.zeros(3)
+    subtracted = np.array([2.0, 0.0, 0.0])
+
+    results = run_nonnegative_transfer_graph(
+        G, starting, added, subtracted, 0.5
+    )
+
+    np.testing.assert_allclose(
+        results["final_values"],
+        [0.0, 0.0, 2.0],
+        atol=1e-5
+    )
